@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Venti Amelia - TKJ</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome untuk ikon media sosial -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden selection:bg-cyan-500 selection:text-white">
+
+    <!-- Background Glow Effects -->
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Tombol Mode Edit -->
+    <div class="fixed top-5 right-5 z-50">
+        <button onclick="toggleEditMode()" id="editBtn" class="glass px-4 py-2 rounded-full text-sm font-semibold text-cyan-400 hover:bg-cyan-500 hover:text-white transition-all shadow-lg flex items-center gap-2">
+            <i class="fa-solid fa-pen-to-square"></i> <span id="editText">Mode Edit</span>
+        </button>
+    </div>
+
+    <!-- Container Utama -->
+    <main class="max-w-4xl mx-auto px-4 py-12 relative z-10">
+        
+        <!-- Bagian Header / Profil -->
+        <header class="glass rounded-3xl p-8 md:p-12 text-center shadow-2xl relative mb-8">
+            <!-- Foto Profil -->
+            <div class="relative w-36 h-36 mx-auto mb-6 group">
+                <img id="profileImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop" alt="Venti Amelia" class="w-full h-full object-cover rounded-full border-4 border-cyan-500/50 shadow-xl">
+                <!-- Input Ubah Foto (Muncul saat Mode Edit Aktif) -->
+                <div id="photoEditBox" class="hidden absolute inset-0 bg-black/60 rounded-full flex items-center justify-center cursor-pointer">
+                    <label for="uploadPhoto" class="text-xs text-white font-medium cursor-pointer text-center px-2">
+                        <i class="fa-solid fa-camera block text-lg mb-1"></i> Ganti Foto
+                    </label>
+                    <input type="file" id="uploadPhoto" accept="image/*" class="hidden" onchange="changePhoto(event)">
+                </div>
+            </div>
+
+            <!-- Nama & Keahlian -->
+            <h1 id="nameDisplay" class="text-3xl md:text-4xl font-bold tracking-tight mb-2" contenteditable="false">Venti Amelia</h1>
+            <p id="titleDisplay" class="text-cyan-400 font-medium mb-4 text-lg" contenteditable="false">Teknik Komputer & Jaringan (TKJ)</p>
+            <p id="bioDisplay" class="text-slate-400 max-w-xl mx-auto text-sm md:text-base leading-relaxed" contenteditable="false">
+                Siswa SMK jurusaan Teknik Komputer dan Jaringan yang memiliki ketertarikan tinggi pada konfigurasi jaringan, troubleshooting perangkat, dan teknologi web modern.
+            </p>
+        </header>
+
+        <!-- Bagian Kontak & Media Sosial -->
+        <section class="glass rounded-3xl p-8 shadow-2xl mb-8">
+            <h2 class="text-xl font-bold mb-6 flex items-center gap-2 text-slate-200">
+                <i class="fa-solid fa-share-nodes text-cyan-400"></i> Informasi Kontak & Sosial Media
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- No HP -->
+                <div class="glass p-4 rounded-2xl flex items-center gap-4 hover:border-cyan-500/50 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <span class="text-xs text-slate-400 block">No. HP / WhatsApp</span>
+                        <a href="https://wa.me/6287840620711" target="_blank" id="phoneDisplay" class="text-sm font-semibold hover:text-cyan-400 truncate block" contenteditable="false">087840620711</a>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="glass p-4 rounded-2xl flex items-center gap-4 hover:border-cyan-500/50 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <span class="text-xs text-slate-400 block">Email</span>
+                        <a href="mailto:Ventiamelia47@gmail.com" id="emailDisplay" class="text-sm font-semibold hover:text-cyan-400 truncate block" contenteditable="false">Ventiamelia47@gmail.com</a>
+                    </div>
+                </div>
+
+                <!-- Instagram -->
+                <div class="glass p-4 rounded-2xl flex items-center gap-4 hover:border-cyan-500/50 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-pink-500/10 text-pink-400 flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <span class="text-xs text-slate-400 block">Instagram</span>
+                        <a href="https://www.instagram.com/onlymellzx_?igsh=d3hxa3p5ajJjb2di" target="_blank" id="igDisplay" class="text-sm font-semibold hover:text-cyan-400 truncate block" contenteditable="false">onlymellzx_</a>
+                    </div>
+                </div>
+
+                <!-- YouTube -->
+                <div class="glass p-4 rounded-2xl flex items-center gap-4 hover:border-cyan-500/50 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-red-500/10 text-red-400 flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-youtube"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <span class="text-xs text-slate-400 block">YouTube</span>
+                        <a href="https://youtube.com/@ventiamelia-j8u?si=PSUfJgmkLA42Lse8" target="_blank" id="ytDisplay" class="text-sm font-semibold hover:text-cyan-400 truncate block" contenteditable="false">ventiamelia-j8u</a>
+                    </div>
+                </div>
+
+                <!-- Facebook -->
+                <div class="glass p-4 rounded-2xl flex items-center gap-4 hover:border-cyan-500/50 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-facebook"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <span class="text-xs text-slate-400 block">Facebook</span>
+                        <a href="https://www.facebook.com/share/199H3kpsEW/" target="_blank" id="fbDisplay" class="text-sm font-semibold hover:text-cyan-400 truncate block" contenteditable="false">Venti Amelia (FB)</a>
+                    </div>
+                </div>
+
+                <!-- TikTok -->
+                <div class="glass p-4 rounded-2xl flex items-center gap-4 hover:border-cyan-500/50 transition-all">
+                    <div class="w-10 h-10 rounded-xl bg-slate-500/10 text-slate-200 flex items-center justify-center text-lg">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <span class="text-xs text-slate-400 block">TikTok</span>
+                        <a href="https://www.tiktok.com/@kepoamathidupnya_?_r=1&_t=ZS-98ErmeyYABF" target="_blank" id="ttDisplay" class="text-sm font-semibold hover:text-cyan-400 truncate block" contenteditable="false">kepoamathidupnya_</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Keahlian TKJ -->
+        <section class="glass rounded-3xl p-8 shadow-2xl mb-8">
+            <h2 class="text-xl font-bold mb-6 flex items-center gap-2 text-slate-200">
+                <i class="fa-solid fa-microchip text-cyan-400"></i> Keahlian Jurusan TKJ
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="glass p-4 rounded-2xl">
+                    <i class="fa-solid fa-network-wired text-cyan-400 text-2xl mb-2"></i>
+                    <h3 class="font-semibold text-sm">Networking</h3>
+                    <p class="text-xs text-slate-400 mt-1">LAN / WAN / Router</p>
+                </div>
+                <div class="glass p-4 rounded-2xl">
+                    <i class="fa-solid fa-server text-cyan-400 text-2xl mb-2"></i>
+                    <h3 class="font-semibold text-sm">Server Admin</h3>
+                    <p class="text-xs text-slate-400 mt-1">Debian / Linux</p>
+                </div>
+                <div class="glass p-4 rounded-2xl">
+                    <i class="fa-solid fa-screwdriver-wrench text-cyan-400 text-2xl mb-2"></i>
+                    <h3 class="font-semibold text-sm">Troubleshooting</h3>
+                    <p class="text-xs text-slate-400 mt-1">Hardware & Software</p>
+                </div>
+                <div class="glass p-4 rounded-2xl">
+                    <i class="fa-solid fa-wifi text-cyan-400 text-2xl mb-2"></i>
+                    <h3 class="font-semibold text-sm">Wireless</h3>
+                    <p class="text-xs text-slate-400 mt-1">MikroTik & Access Point</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-slate-500 py-4">
+            &copy; 2026 Venti Amelia. All Rights Reserved. | Dibuat dengan Gaya Modern TKJ.
+        </footer>
+
+    </main>
+
+    <!-- Skrip JavaScript untuk Logika Edit -->
+    <script>
+        let isEditing = false;
+
+        function toggleEditMode() {
+            isEditing = !isEditing;
+            const editBtn = document.getElementById('editBtn');
+            const editText = document.getElementById('editText');
+            const photoEditBox = document.getElementById('photoEditBox');
+
+            // Elemen teks yang bisa diedit
+            const editableElements = [
+                document.getElementById('nameDisplay'),
+                document.getElementById('titleDisplay'),
+                document.getElementById('bioDisplay'),
+                document.getElementById('phoneDisplay'),
+                document.getElementById('emailDisplay'),
+                document.getElementById('igDisplay'),
+                document.getElementById('ytDisplay'),
+                document.getElementById('fbDisplay'),
+                document.getElementById('ttDisplay')
+            ];
+
+            if (isEditing) {
+                // Aktifkan mode edit
+                editBtn.classList.remove('glass', 'text-cyan-400');
+                editBtn.classList.add('bg-cyan-500', 'text-white');
+                editText.innerText = 'Simpan Perubahan';
+                photoEditBox.classList.remove('hidden');
+
+                editableElements.forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                    el.classList.add('border-b', 'border-cyan-500/50', 'outline-none', 'bg-slate-800/40', 'px-2', 'py-1', 'rounded');
+                });
+            } else {
+                // Nonaktifkan mode edit (Simpan)
+                editBtn.classList.remove('bg-cyan-500', 'text-white');
+                editBtn.classList.add('glass', 'text-cyan-400');
+                editText.innerText = 'Mode Edit';
+                photoEditBox.classList.add('hidden');
+
+                editableElements.forEach(el => {
+                    el.setAttribute('contenteditable', 'false');
+                    el.classList.remove('border-b', 'border-cyan-500/50', 'outline-none', 'bg-slate-800/40', 'px-2', 'py-1', 'rounded');
+                });
+
+                alert('Perubahan berhasil diterapkan pada sesi ini!');
+            }
+        }
+
+        // Fungsi mengganti foto profil lewat upload lokal
+        function changePhoto(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profileImg').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+    </script>
+</body>
+</html>
